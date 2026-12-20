@@ -1,0 +1,133 @@
+/* styles for admin.html only (the shop pages use style.css) */
+
+:root {
+  --bg: #f5f3ee;
+  --ink: #111;
+  --navy: #142d55;
+  --navy-dark: #0c203d;
+  --gray: #777;
+  --line: rgba(20, 45, 85, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1, h2 {
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -3px;
+}
+
+.small-title {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--gray);
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: auto;
+  padding: 16px 22px;
+  border: 1px solid var(--navy);
+  background: var(--navy);
+  color: white;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 3px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--navy-dark);
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d8d5ce;
+  background: white;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 130px 6% 80px;
+}
+
+.page-head {
+  margin-bottom: 36px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-head h1 {
+  font-size: clamp(42px, 7vw, 80px);
+}
+
+.error {
+  min-height: 16px;
+  color: #a52b24;
+  font-size: 11px;
+}
+
+.admin-login {
+  display: flex;
+  gap: 10px;
+  max-width: 420px;
+  margin-bottom: 30px;
+}
+
+.admin-heading {
+  margin-bottom: 14px;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 40px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  font-size: 12px;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  background: #111;
+  color: white;
+  font-size: 10px;
+  letter-spacing: 1px;
+}

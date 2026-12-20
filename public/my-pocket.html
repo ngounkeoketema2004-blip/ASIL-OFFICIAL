@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Pocket | ASIL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container page">
+    <p class="tag page-tag">ASIL · Cambodia</p>
+    <h1 class="page-title">My Pocket</h1>
+
+    <div class="cols">
+      <section class="box" id="pocketItems"></section>
+
+      <aside class="box">
+        <div class="total"><span>Total</span><span id="pocketTotal">$0.00</span></div>
+        <form id="checkoutForm">
+          <label>Full name <input name="name" required></label>
+          <label>Phone number <input name="phone" type="tel" required></label>
+          <label>Delivery address <textarea name="address" required></textarea></label>
+          <label>Payment
+            <select name="payment">
+              <option>Cash on Delivery</option>
+              <option>Bank Transfer</option>
+            </select>
+          </label>
+          <button class="btn">Place order</button>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | ASIL</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="page" style="padding-top: 50px">
+    <header class="page-head">
+      <div>
+        <div class="small-title">ASIL / ADMIN</div>
+        <h1>STORE<br>DATA.</h1>
+      </div>
+    </header>
+
+    <div class="admin-login">
+      <input type="password" id="adminPassword" placeholder="Admin password">
+      <button class="btn" id="loadBtn">LOAD</button>
+    </div>
+    <p class="error" id="adminError"></p>
+
+    <div id="adminData" hidden>
+      <h2 class="admin-heading">ORDERS</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ORDER</th><th>DATE</th><th>CUSTOMER</th><th>ITEMS</th><th>TOTAL</th><th>PAYMENT</th><th>STATUS</th></tr>
+          </thead>
+          <tbody id="orderRows"></tbody>
+        </table>
+      </div>
+
+      <h2 class="admin-heading">CUSTOMERS (<span id="customerCount">0</span>)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>NAME</th><th>PHONE</th><th>GMAIL</th><th>REGISTERED</th></tr>
+          </thead>
+          <tbody id="customerRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    var passwordBox = document.getElementById("adminPassword");
+    var errorBox = document.getElementById("adminError");
+
+    function escapeHtml(text) {
+      return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    // the database saves time in UTC, so turn it into the local time
+    function showDate(text) {
+      return new Date(text.replace(" ", "T") + "Z").toLocaleString();
+    }
+
+    // every admin request sends the password in a header
+    async function adminGet(url) {
+      var res = await fetch(url, { headers: { "x-admin-password": passwordBox.value } });
+      if (!res.ok) throw new Error("Wrong admin password.");
+      return res.json();
+    }
+
+    async function loadData() {
+      errorBox.textContent = "";
+      try {
+        var orders = await adminGet("/api/admin/orders");
+        var customers = await adminGet("/api/admin/customers");
+        var statuses = await adminGet("/api/admin/statuses");
+      } catch (err) {
+        errorBox.textContent = err.message;
+        return;
+      }
+
+      var html = "";
+      orders.forEach(function (o) {
+        var items = o.items.map(function (i) { return i.name + " (" + i.size + ")"; }).join(", ");
+        var options = "";
+        statuses.forEach(function (s) {
+          options += "<option" + (s === o.status ? " selected" : "") + ">" + s + "</option>";
+        });
+        html += "<tr>" +
+          "<td>" + escapeHtml(o.code) + "</td>" +
+          "<td>" + showDate(o.createdAt) + "</td>" +
+          "<td>" + escapeHtml(o.customerName) + "<br>" + escapeHtml(o.phone) + "<br>" + escapeHtml(o.address) + "</td>" +
+          "<td>" + escapeHtml(items) + "</td>" +
+          "<td>$" + o.total.toFixed(2) + "</td>" +
+          "<td>" + escapeHtml(o.payment) + "</td>" +
+          '<td><select data-id="' + o.id + '">' + options + "</select></td>" +
+          "</tr>";
+      });
+      document.getElementById("orderRows").innerHTML = html || '<tr><td colspan="7">No orders yet.</td></tr>';
+
+      html = "";
+      customers.forEach(function (c) {
+        html += "<tr><td>" + escapeHtml(c.firstName + " " + c.lastName) + "</td><td>" + escapeHtml(c.phone) +
+          "</td><td>" + escapeHtml(c.email) + "</td><td>" + showDate(c.createdAt) + "</td></tr>";
+      });
+      document.getElementById("customerRows").innerHTML = html;
+      document.getElementById("customerCount").textContent = customers.length;
+      document.getElementById("adminData").hidden = false;
+    }
+
+    // when the owner changes a status, save it straight away
+    document.getElementById("orderRows").addEventListener("change", async function (event) {
+      var res = await fetch("/api/admin/orders/" + event.target.dataset.id + "/status", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", "x-admin-password": passwordBox.value },
+        body: JSON.stringify({ status: event.target.value })
+      });
+      if (!res.ok) errorBox.textContent = "Could not save the status.";
+    });
+
+    document.getElementById("loadBtn").addEventListener("click", loadData);
+    passwordBox.addEventListener("keydown", function (e) { if (e.key === "Enter") loadData(); });
+  </script>
+</body>
+</html>
