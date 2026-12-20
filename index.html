@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASIL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- login and register, only shown when nobody is logged in -->
+  <div class="auth" id="authScreen" hidden>
+    <div class="auth-box">
+
+      <div id="loginBox">
+        <h2>Welcome back</h2>
+        <p class="muted">Log in to enter the ASIL store.</p>
+        <form id="loginForm">
+          <label>Gmail or phone number <input name="identifier" required></label>
+          <label>Password <input name="password" type="password" required></label>
+          <div class="error" id="loginError"></div>
+          <button class="btn">Log in</button>
+        </form>
+        <p class="switch">New here? <button id="showRegister">Create an account</button></p>
+      </div>
+
+      <div id="registerBox" hidden>
+        <h2>Create account</h2>
+        <p class="muted">It only takes a minute.</p>
+        <form id="registerForm">
+          <div class="two">
+            <label>First name <input name="firstName" required></label>
+            <label>Last name <input name="lastName" required></label>
+          </div>
+          <label>Phone number <input name="phone" type="tel" required></label>
+          <label>Gmail <input name="email" type="email" placeholder="name@gmail.com" required></label>
+          <label>Password <input name="password" type="password" minlength="6" placeholder="At least 6 characters" required></label>
+          <div class="error" id="registerError"></div>
+          <button class="btn">Create account</button>
+        </form>
+        <p class="switch">Already have an account? <button id="showLogin">Log in</button></p>
+      </div>
+
+    </div>
+  </div>
+
+  <main>
+
+    <!-- HERO: your photo fills the whole background (full picture, nothing cut), darkened, with centered text -->
+    <section class="hero-bg" id="top">
+      <div class="hero-photos">
+        <figure class="hero-photo">
+          <div class="hero-blur" style="background-image:url('images/hero-main.webp')"></div>
+          <img src="images/hero-main.webp" alt="Two models wearing the white ASIL jersey in front of a red wall">
+        </figure>
+      </div>
+      <div class="hero-shade"></div>
+
+      <div class="hero-center">
+        <p class="hero-kicker">ASIL / Collection / Cambodia</p>
+        <h1>ASIL OFFICIAL</h1>
+        <p class="hero-line">WEAR YOUR IDENTITY</p>
+        <p class="hero-line01">More than just a jersey. A statement of who you are.</p>
+        <a class="hero-btn" href="#jersey-details">Explore collection</a>
+      </div>
+    </section>
+
+    <!-- ASIL animated brand ticker -->
+    <section class="brand-marquee" aria-label="ASIL brand message">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>ROOTED IN KHMER</span><span>MADE FOR NOW</span>
+          <span>CAMBODIA 2026</span><span>ASIL</span>
+          <span>ROOTED IN KHMER</span><span>MADE FOR NOW</span>
+          <span>CAMBODIA 2026</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>ROOTED IN KHMER</span><span>MADE FOR NOW</span>
+          <span>CAMBODIA 2026</span><span>ASIL</span>
+          <span>ROOTED IN KHMER</span><span>MADE FOR NOW</span>
+          <span>CAMBODIA 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="jersey-details" id="jersey-details">
+     <div class="container">
+      <div class="details-heading">
+        <p class="tag">Closer look / ASIL AIG66B</p>
+        <h2>THE DETAILS<br>MAKE THE JERSEY.</h2>
+        <p class="details-intro">A closer look at the finishing, artwork and Khmer-inspired details of the ASIL jersey.</p>
+      </div>
+
+      <div class="jersey-detail-grid">
+        <article class="jersey-detail-card">
+          <img src="images/01-collar-detail.webp" alt="ASIL jersey collar, size label and made in Cambodia tag" loading="lazy">
+          <div class="jersey-detail-caption"><span>01 / FINISHING</span><h3>COLLAR & LABEL</h3><p>A clean neckline with ASIL branding and a Made in Cambodia label.</p></div>
+        </article>
+        <article class="jersey-detail-card">
+          <img src="images/02-landscape-print.webp" alt="Blue mountain and Khmer temple landscape artwork on the jersey" loading="lazy">
+          <div class="jersey-detail-caption"><span>02 / ARTWORK</span><h3>KHMER LANDSCAPE</h3><p>Mountain scenery and architectural details inspired by Cambodia.</p></div>
+        </article>
+        <article class="jersey-detail-card">
+          <img src="images/03-sleeve-pattern.webp" alt="Navy Khmer-inspired pattern and cuff on the jersey sleeve" loading="lazy">
+          <div class="jersey-detail-caption"><span>03 / PATTERN</span><h3>SLEEVE DETAIL</h3><p>A distinctive navy pattern finished with a contrasting sleeve cuff.</p></div>
+        </article>
+        <article class="jersey-detail-card">
+          <img src="images/04-chest-embroidery.webp" alt="ASIL infinity emblem and decorative embroidery on the jersey" loading="lazy">
+          <div class="jersey-detail-caption"><span>04 / BRAND IDENTITY</span><h3>ASIL EMBLEM</h3><p>Signature embroidered details that complete the jersey design.</p></div>
+        </article>
+      </div>
+     </div>
+    </section>
+
+    <section class="container shop" id="shop">
+      <p class="tag">The jerseys</p>
+      <h2>Collection</h2>
+      <div class="grid" id="products"></div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
